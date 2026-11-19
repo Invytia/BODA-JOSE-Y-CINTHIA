@@ -181,12 +181,25 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 
 // Registra en Google Sheets (sin bloquear WhatsApp)
+// sendBeacon sobrevive aunque el navegador salte a WhatsApp de inmediato
+// (el fetch normal se cancelaba en celulares y en el navegador interno de WhatsApp/Facebook).
 function enviarASheet(payload){
   if(!SHEET_ENDPOINT) return;
+  payload.fecha = new Date().toISOString();
+  payload.asistira = String(payload.respuesta||'').indexOf('Sí')!==-1 ? 'Sí' : (payload.tipo==='rsvp' ? 'No' : '');
+  const body = JSON.stringify(payload);
+  let ok = false;
   try{
-    fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,
-      headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(()=>{});
-  }catch(e){}
+    if(navigator.sendBeacon){
+      ok = navigator.sendBeacon(SHEET_ENDPOINT, new Blob([body],{type:'text/plain;charset=utf-8'}));
+    }
+  }catch(e){ ok = false; }
+  if(!ok){
+    try{
+      fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,
+        headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{});
+    }catch(e){}
+  }
 }
 
 // RSVP: registra en la hoja y abre WhatsApp
