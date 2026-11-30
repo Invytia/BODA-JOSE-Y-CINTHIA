@@ -129,7 +129,28 @@ const PASES = {
   123:["Amparo Jiménez", 2, 0],
   124:["Familia Romay Francisco", 2, 0],
   125:["Familia Palacio Torres", 3, 0],
-  126:["Familia Márquez Castillo", 2, 0]
+  126:["Familia Márquez Castillo", 2, 0],
+  127:["Janeth", 2, 0],
+  128:["Luz Figueroa", 2, 0],
+  129:["Navarro Medina", 2, 0],
+  130:["Argüelles Prieto", 2, 0],
+  131:["Carmen Dago", 2, 0],
+  132:["Villanueva Guillén", 2, 0],
+  133:["Familia Cruz Soto", 3, 1],
+  134:["Jorge Alberto", 3, 1],
+  /* Pases en blanco: 2 adultos, sin nombre (el invitado escribe su nombre al confirmar) */
+  135:["", 2, 0],
+  136:["", 2, 0],
+  137:["", 2, 0],
+  138:["", 2, 0],
+  139:["", 2, 0],
+  140:["", 2, 0],
+  141:["", 2, 0],
+  142:["", 2, 0],
+  143:["", 2, 0],
+  144:["", 2, 0],
+  145:["", 2, 0],
+  146:["", 2, 0]
 };
 
 document.addEventListener('DOMContentLoaded', function(){
